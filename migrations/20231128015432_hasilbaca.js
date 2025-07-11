@@ -1,0 +1,107 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+  return knex.schema.createTable('hasilbaca', t => {
+    t.increments('id');
+    t.string('no_pelanggan');
+    t.string('periode');
+    t.string('nama');
+    t.string('alamat');
+    t.integer('kec_id');
+    t.string('kec');
+    t.integer('kel_id');
+    t.string('kel');
+    t.integer('rayon_id');
+    t.string('kode_rayon');
+    t.string('rayon');
+    t.integer('jalan_id');
+    t.string('jalan');
+    t.string('wilayah_id');
+    t.string('wilayah');
+    t.integer('diameter_id');
+    t.string('diameter');
+    t.integer('gol_id');
+    t.string('kodegol');
+    t.string('golongan');
+    t.integer('gol_id_baru');
+    t.string('kodegol_baru');
+    t.string('golongan_baru');
+    t.tinyint('perubahangol');
+    t.integer('merek_id');
+    t.string('merek_meter');
+    t.integer('merek_id_baru');
+    t.string('merek_meter_baru');
+    t.tinyint('perubahanmeter');
+    t.integer('stanlalu');
+    t.integer('stanskrg');
+    t.integer('pakaiskrg');
+    t.integer('urutanbaca');
+    t.integer('stanangkat');
+    t.decimal('persen');
+    t.integer('harga_air');
+    t.integer('airlimbah');
+    t.integer('administrasi');
+    t.integer('pemeliharaan');
+    t.integer('retribusi');
+    t.integer('pelayanan');
+    t.integer('meterai');
+    t.integer('totalrekening');
+    t.tinyint('sudahbaca');
+    t.tinyint('verifikasi');
+    t.tinyint('flagbacamanual');
+    t.tinyint('flagkoreksi');
+    t.tinyint('adafotorumah');
+    t.tinyint('adavideo');
+    t.tinyint('flagsudahupload');
+    t.tinyint('flagaktif');
+    t.tinyint('flagreq_bc_ulang');
+    t.integer('stan_req_bc_ulang');
+    t.integer('petugas_id_plot');
+    t.string('petugas_plot');
+    t.integer('petugas_id_baca');
+    t.string('petugas_baca');
+    t.integer('kelainan_id');
+    t.string('kelainan');
+    t.integer('datalapangan');
+    t.dateTime('waktuverifikasi');
+    t.dateTime('waktubaca');
+    t.dateTime('waktubacalalu');
+    t.dateTime('waktuupload');
+    t.integer('iduserkoreksi');
+    t.string('userkoreksi');
+    t.integer('iduserverifikasi');
+    t.string('userverifikasi');
+    t.string('latitude');
+    t.string('longitude');
+    t.string('memolapangan');
+    t.string('keterangan');
+    t.string('bln1');
+    t.integer('stan1');
+    t.integer('pakai1');
+    t.decimal('persen1');
+    t.string('bln2');
+    t.integer('stan2');
+    t.integer('pakai2');
+    t.decimal('persen2');
+    t.string('bln3');
+    t.integer('stan3');
+    t.integer('pakai3');
+    t.decimal('persen3');
+    t.string('kelainan1');
+    t.string('kelainan2');
+    t.string('kelainan3');
+    t.integer('rtrt3bln_pakai');
+    t.decimal('rtrt3bln_persen');
+    t.string('masterlatlong');
+  });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+  return knex.schema.dropTable('hasilbaca');
+};
