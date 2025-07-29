@@ -1,26 +1,31 @@
-const db                    = require('../config/connection');
-const bcrypt                = require('bcrypt');
-const md5                   = require('md5');
-const jwt                   = require('jsonwebtoken');
-const { log } = require('console');
-const { JWT_SECRET_KEY }    = process.env;
-
+const db = require("../config/connection");
+const bcrypt = require("bcrypt");
+const md5 = require("md5");
+const jwt = require("jsonwebtoken");
+const { log } = require("console");
+const { JWT_SECRET_KEY } = process.env;
 
 const login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    const petugas = await db.raw(`
+    const petugas = await db.raw(
+      `
         SELECT id, nama, alamat, aktif, password
         FROM petugasbaca
         WHERE username = :username AND password = MD5(:password)
         LIMIT 1
-      `, { username, password });
-      
+      `,
+      { username, password }
+    );
+
+    return res.status(200).json({
+      petugas,
+    });
     if (!petugas) {
       return res.status(404).json({
         success: false,
-        message: 'Petugas not found',
+        message: "Petugas not found",
       });
     } else {
       const data = {
@@ -45,5 +50,5 @@ const login = async (req, res) => {
 };
 
 module.exports = {
-  login
-}
+  login,
+};
