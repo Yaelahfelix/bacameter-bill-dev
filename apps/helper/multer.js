@@ -3,22 +3,47 @@ const fs = require('fs');
 const path = require('path');
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
+  destination: async function (req, file, cb)  {
     let uploadPath;
+    if (typeof req.body.flagreq_bc_ulang == 'undefined' || req.body.flagreq_bc_ulang == 0) {
+      if (file.fieldname === 'foto_meter') {
+        uploadPath = path.join('public', req.body.periode, 'foto_meter');
+      } else if (file.fieldname === 'foto_rumah') {
+        uploadPath = path.join('public', req.body.periode, 'foto_rumah');
+      } else if (file.fieldname === 'video_meter') {
+        uploadPath = path.join('public', req.body.periode, 'video_meter');
+      } else if (file.fieldname === 'fotometer_thumnail') {
+        uploadPath = path.join('public', req.body.periode, 'fotometer_thumnail');
+      } else {
+        return cb('Invalid fieldname', null);
+      }
+    } else if (req.body.flagreq_bc_ulang == 1) {
 
-    if (file.fieldname === 'foto_meter') {
-      uploadPath = path.join('public', req.body.periode, 'foto_meter');
-    } else if (file.fieldname === 'foto_rumah') {
-      uploadPath = path.join('public', req.body.periode, 'foto_rumah');
-    } else if (file.fieldname === 'video_meter') {
-      uploadPath = path.join('public', req.body.periode, 'video_meter');
-    } else if (file.fieldname === 'fotometer_thumnail') {
-      uploadPath = path.join('public', req.body.periode, 'fotometer_thumnail');
-    } else {
-      return cb('Invalid fieldname', null);
+      if (file.fieldname === 'foto_meter') {
+        uploadPath = path.join('public', req.body.periode, 'foto_meter', 'baca_ulang');
+      } else if (file.fieldname === 'foto_rumah') {
+        uploadPath = path.join('public', req.body.periode, 'foto_rumah', 'baca_ulang');
+      } else if (file.fieldname === 'video_meter') {
+        uploadPath = path.join('public', req.body.periode, 'video_meter', 'baca_ulang');
+      } else if (file.fieldname === 'fotometer_thumnail') {
+        uploadPath = path.join('public', req.body.periode, 'fotometer_thumnail', 'baca_ulang');
+      } else {
+        return cb('Invalid fieldname', null);
+      }
+
+    } else 
+      if (file.fieldname === 'foto_meter') {
+        uploadPath = path.join('public', req.body.periode, 'foto_meter');
+      } else if (file.fieldname === 'foto_rumah') {
+        uploadPath = path.join('public', req.body.periode, 'foto_rumah');
+      } else if (file.fieldname === 'video_meter') {
+        uploadPath = path.join('public', req.body.periode, 'video_meter');
+      } else if (file.fieldname === 'fotometer_thumnail') {
+        uploadPath = path.join('public', req.body.periode, 'fotometer_thumnail');
+      } else {
+        return cb('Invalid fieldname', null);
     }
 
-    // Ensure uploadPath is defined
     if (!uploadPath) {
       return cb('Invalid upload path', null);
     }
@@ -28,11 +53,14 @@ const storage = multer.diskStorage({
         console.error('Failed to create directory', err);
         return cb(err, null);
       }
+
+   
       cb(null, uploadPath);
     });
-  },
 
-  filename: (req, file, cb) => {
+
+  },  
+  filename: async (req, file, cb) => {
     const index = file.originalname.split('.').length;
     cb(null, req.params.no_pelanggan + '.' + file.originalname.split('.')[index - 1]);
   },

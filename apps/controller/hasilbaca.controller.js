@@ -6,7 +6,8 @@ const upload = require("../helper/multer").fields([
   { name: "video_meter", maxCount: 1 },
   { name: "fotometer_thumnail", maxCount: 1 },
 ]);
-
+const fs = require("fs");
+const path = require("path");
 const hitungUlang = async (pakai, idgol, idhasilbaca, iddiameter, periode) => {
   let hargaair = 0;
   let airlimbah = 0;
@@ -94,7 +95,7 @@ const hitungUlang = async (pakai, idgol, idhasilbaca, iddiameter, periode) => {
   return 1;
 };
 
-module.exports = class PelangganController {
+module.exports = class HasilbacaController {
   static async getAllByPetugas(req, res, next) {
     try {
       const Petugas = req.user.id;
@@ -104,6 +105,7 @@ module.exports = class PelangganController {
         .select(
           "hasilbaca.rayon_id",
           "kode_rayon",
+          "hasilbaca.rayon as nama_rayon",
           db.raw("COUNT(hasilbaca.no_pelanggan) as jml_pelanggan"),
           db.raw(
             "COUNT(CASE WHEN hasilbaca.sudahbaca = false THEN 1 END) as jml_belumbaca"
@@ -464,11 +466,11 @@ module.exports = class PelangganController {
   }
 
   static async update(req, res, next) {
-    upload(req, res, async function (err) {
+    await upload(req, res, async function (err) {
       try {
         // Inputan params
-        const prd = req.params.periode;
-        const nopel = req.params.no_pelanggan;
+        const prd = await req.params.periode;
+        const nopel = await req.params.no_pelanggan;
 
         // Inputan body
         const {
@@ -506,7 +508,7 @@ module.exports = class PelangganController {
           petugas_id_baca,
           petugas_baca,
           datalapangan,
-        } = req.body;
+        } = await req.body;
 
         if (req.body.flagreq_bc_ulang == 0) {
           const dt = await db("hasilbaca")
@@ -649,6 +651,7 @@ module.exports = class PelangganController {
           }
 
           const urls = req.files;
+
           if (typeof urls === "undefined") {
             return res.status(422).json({
               success: false,
@@ -690,6 +693,55 @@ module.exports = class PelangganController {
         next(error);
       }
     });
+  }
+
+  static async update_hasilbaca(req, res, next) {
+    try {
+      // Inputan params
+      const drd_id = await req.params.drd_id;
+      const dt = await db("hasilbaca")
+        .select("*")
+        .where({ id: drd_id })
+        .where({ flagreq_bc_ulang: 1 })
+        .first();
+      // .toString()
+      console.log(req.body);
+      if (!dt) {
+        return res.status(404).json({
+          success: false,
+          message: "Data not found",
+        });
+      }
+      const sourcepath = path.join(
+        "public",
+        dt.periode,
+        "foto_meter",
+        "baca_ulang",
+        dt.no_pelanggan + ".jpg"
+      );
+      const destinationPath = path.join(
+        "public",
+        dt.periode,
+        "foto_meter",
+        "baca_ulang",
+        dt.no_pelanggan + "teda.jpg"
+      );
+      fs.copyFile(sourcepath, destinationPath, (err) => {
+        if (err) {
+          console.error("Error copying file:", err);
+          return;
+        }
+        console.log("File copied successfully and replaced if it existed.");
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Success update",
+      });
+    } catch (error) {
+      console.error(error.message);
+      next(error);
+    }
   }
 
   static async getdatabacamandiri(req, res, next) {
