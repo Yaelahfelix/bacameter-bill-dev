@@ -25,6 +25,7 @@ const sktarifRouter = require("./routes/sktarif.routes");
 const tarifRouter = require("./routes/tarif.routes");
 const wilayahRouter = require("./routes/wilayah.routes");
 const pergantianMeterRouter = require("./routes/pergantian-meter.routes");
+const dashboardLoketRouter = require("./routes/dashboard-loket.routes");
 
 app.set("view engine", "ejs");
 app.use(morgan("dev"));
@@ -55,6 +56,7 @@ app.use("/v1/diameter", diameterRouter);
 app.use("/v1/golongan", golonganRouter);
 app.use("/v1/hasilbaca", hasilbacaRouter);
 app.use("/v1/jalan", jalanRouter);
+app.use("/v1/dashboard-loket", dashboardLoketRouter);
 app.use("/v1/kecamatan", kecamatanRouter);
 app.use("/v1/kelainan", kelainanRouter);
 app.use("/v1/kelurahan", kelurahanRouter);
