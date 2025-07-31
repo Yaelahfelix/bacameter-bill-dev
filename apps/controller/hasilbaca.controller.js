@@ -724,7 +724,7 @@ module.exports = class HasilbacaController {
         dt.periode,
         "foto_meter",
         "baca_ulang",
-        dt.no_pelanggan + "teda.jpg"
+        dt.no_pelanggan + ".jpg"
       );
       fs.copyFile(sourcepath, destinationPath, (err) => {
         if (err) {
