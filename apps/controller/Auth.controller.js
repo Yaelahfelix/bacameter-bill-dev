@@ -19,9 +19,9 @@ const login = async (req, res) => {
       { username, password }
     );
 
-    return res.status(200).json({
-      petugas,
-    });
+    // return res.status(200).json({
+    //   petugas,
+    // });
     if (!petugas) {
       return res.status(404).json({
         success: false,
