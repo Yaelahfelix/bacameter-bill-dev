@@ -6,16 +6,20 @@ module.exports = class PergantianMeterController {
       const query = req.query;
       const kelainan_id = query.kelainan_id;
       const periode = query.periode;
-      if (!kelainan_id || !periode) {
+
+      if (!periode) {
         return res.status(400).json({
           success: false,
-          message: "Kelainan dan Periode query is required",
+          message: "Periode query is required",
         });
       }
-      const data = await db("hasilbaca").select("*").where({
-        kelainan_id,
-        periode,
-      });
+
+      const whereCondition = { periode };
+      if (kelainan_id) {
+        whereCondition.kelainan_id = kelainan_id;
+      }
+
+      const data = await db("hasilbaca").select("*").where(whereCondition);
 
       return res.status(200).json({
         success: true,
