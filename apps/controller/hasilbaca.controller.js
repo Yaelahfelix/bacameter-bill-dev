@@ -702,7 +702,7 @@ module.exports = class HasilbacaController {
       const dt = await db("hasilbaca")
         .select("*")
         .where({ id: drd_id })
-        .where({ flagreq_bc_ulang: 1 })
+        .where({ flagreq_bc_ulang: 2 })
         .first();
       // .toString()
       console.log(req.body);
@@ -724,7 +724,7 @@ module.exports = class HasilbacaController {
         dt.periode,
         "foto_meter",
         "baca_ulang",
-        dt.no_pelanggan + "teda.jpg"
+        dt.no_pelanggan + ".jpg"
       );
       fs.copyFile(sourcepath, destinationPath, (err) => {
         if (err) {
