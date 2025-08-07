@@ -6,6 +6,7 @@ module.exports = class PergantianMeterController {
       const query = req.query;
       const kelainan_id = query.kelainan_id;
       const periode = query.periode;
+      const no_pelanggan = query.no_pelanggan;
 
       if (!periode) {
         return res.status(400).json({
@@ -14,9 +15,13 @@ module.exports = class PergantianMeterController {
         });
       }
 
+      // Build where condition dynamically
       const whereCondition = { periode };
       if (kelainan_id) {
         whereCondition.kelainan_id = kelainan_id;
+      }
+      if (no_pelanggan) {
+        whereCondition.no_pelanggan = no_pelanggan;
       }
 
       const data = await db("hasilbaca").select("*").where(whereCondition);
