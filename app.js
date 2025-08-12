@@ -6,6 +6,7 @@ const app = express();
 const path = require("path");
 const port = process.env.PORT;
 const petugasRouter = require("./routes/petugas.routes");
+const sinkronDataRouter = require("./routes/sinkrondata.routes");
 const authRouter = require("./routes/auth.routes");
 const downlaodRouter = require("./routes/download.routes");
 const diameterRouter = require("./routes/diameter.routes");
@@ -70,6 +71,7 @@ app.use("/v1/sk-tarif", sktarifRouter);
 app.use("/v1/tarif", tarifRouter);
 app.use("/v1/wilayah", wilayahRouter);
 app.use("/v1/pergantian-meter", pergantianMeterRouter);
+app.use("/v1/sinkrondata", sinkronDataRouter);
 
 app.use((req, res, next) => {
   res.status(404).json({
