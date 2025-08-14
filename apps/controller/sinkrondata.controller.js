@@ -127,10 +127,10 @@ module.exports = class SinkronDataController {
         ]
       );
 
-      const createDataResponse =
-        createDataResult[0] && createDataResult[0][0]
-          ? createDataResult[0][0]
-          : null;
+      const createDataResponse = createDataResult?.[0]?.[0]?.[0] ?? {
+        rescode: null,
+        message: "",
+      };
       if (createDataResponse && createDataResponse.rescode === 500) {
         console.error("Create data baca procedure error:", createDataResponse);
         return res.status(500).json({
@@ -151,9 +151,9 @@ module.exports = class SinkronDataController {
         validatedFlagUpdateStan,
       ]);
 
-      const sinkronResponse =
-        sinkronResult[0] && sinkronResult[0][0] ? sinkronResult[0][0] : null;
-      if (sinkronResponse && sinkronResponse.rescode === 500) {
+      const sinkronResponse = sinkronResult?.[0]?.[0]?.[0] ?? {};
+
+      if (sinkronResponse.rescode === 500) {
         console.error("Sinkron data procedure error:", sinkronResponse);
         return res.status(500).json({
           status: 500,
