@@ -108,11 +108,11 @@ module.exports = class HasilbacaController {
           "hasilbaca.rayon as nama_rayon",
           db.raw("COUNT(hasilbaca.no_pelanggan) as jml_pelanggan"),
           db.raw(
-            "COUNT(CASE WHEN hasilbaca.sudahbaca = false THEN 1 END) as jml_belumbaca"
+            "COUNT(CASE WHEN hasilbaca.sudahbaca = false THEN 1 END) as jml_belumbaca",
           ),
           db.raw(
-            "COUNT(CASE WHEN hasilbaca.sudahbaca = true THEN 1 END) as jml_sudahbaca"
-          )
+            "COUNT(CASE WHEN hasilbaca.sudahbaca = true THEN 1 END) as jml_sudahbaca",
+          ),
         )
         .where({
           "r.petugas_id": Petugas,
@@ -717,16 +717,36 @@ module.exports = class HasilbacaController {
         dt.periode,
         "foto_meter",
         "baca_ulang",
-        dt.no_pelanggan + ".jpg"
+        dt.no_pelanggan + ".jpg",
+      );
+      const sourcepath2 = path.join(
+        "public",
+        dt.periode,
+        "fotometer_thumbnail",
+        "baca_ulang",
+        dt.no_pelanggan + ".jpg",
       );
       const destinationPath = path.join(
         "public",
         dt.periode,
         "foto_meter",
-        "baca_ulang",
-        dt.no_pelanggan + ".jpg"
+        dt.no_pelanggan + ".jpg",
       );
+      const destinationPath2 = path.join(
+        "public",
+        dt.periode,
+        "fotometer_thumnail",
+        dt.no_pelanggan + ".jpg",
+      );
+
       fs.copyFile(sourcepath, destinationPath, (err) => {
+        if (err) {
+          console.error("Error copying file:", err);
+          return;
+        }
+        console.log("File copied successfully and replaced if it existed.");
+      });
+      fs.copyFile(sourcepath2, destinationPath2, (err) => {
         if (err) {
           console.error("Error copying file:", err);
           return;
@@ -867,7 +887,7 @@ module.exports = class HasilbacaController {
           dt.gol_id,
           dt.id,
           dt.diameter_id,
-          prd
+          prd,
         );
 
         if (flaghitungUlang == 0) {
