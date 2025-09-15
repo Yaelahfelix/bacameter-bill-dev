@@ -110,13 +110,12 @@ module.exports = class SinkronDataController {
 
       const params = generatePeriodeParams(periode);
 
-      const sinkronResult = await db.raw(`CALL sinkron_data(?, ?, ?)`, [
+      const sinkronResult = await db.raw(`CALL sinkron_data(?, ?, ?, ?)`, [
         validatedFlagStartif,
         validatedFlagWilayah,
         validatedFlagUpdateStan,
+        periode,
       ]);
-      console.log("sinkron");
-      console.log(sinkronResult[0]);
 
       const sinkronResponse = sinkronResult?.[0]?.[0]?.[0] ?? {};
 
@@ -149,9 +148,6 @@ module.exports = class SinkronDataController {
           params.periode3,
         ],
       );
-
-      console.log("create");
-      console.log(createDataResult[0]);
 
       const createDataResponse = createDataResult?.[0]?.[0]?.[0] ?? {
         rescode: null,
