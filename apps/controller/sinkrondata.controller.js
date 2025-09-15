@@ -48,7 +48,7 @@ module.exports = class SinkronDataController {
       const validatedFlagWilayah = validateFlag(flagwilayah, "flagwilayah");
       const validatedFlagUpdateStan = validateFlag(
         flagupdatestan,
-        "flagupdatestan"
+        "flagupdatestan",
       );
 
       const generatePeriodeParams = (currentPeriode) => {
@@ -110,41 +110,6 @@ module.exports = class SinkronDataController {
 
       const params = generatePeriodeParams(periode);
 
-      const createDataResult = await db.raw(
-        `CALL create_databaca(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          params.periode,
-          params.namabulan,
-          params.namabulan1,
-          params.namabulan2,
-          params.namabulan3,
-          params.tahun1,
-          params.tahun2,
-          params.tahun3,
-          params.periode1,
-          params.periode2,
-          params.periode3,
-        ]
-      );
-
-      const createDataResponse = createDataResult?.[0]?.[0]?.[0] ?? {
-        rescode: null,
-        message: "",
-      };
-      if (createDataResponse && createDataResponse.rescode === 500) {
-        console.error("Create data baca procedure error:", createDataResponse);
-        return res.status(500).json({
-          status: 500,
-          message:
-            createDataResponse.message || "Error in create_databaca procedure",
-          error: {
-            procedure: "create_databaca",
-            codeerr: createDataResponse.codeerr,
-            details: createDataResponse.message,
-          },
-        });
-      }
-
       const sinkronResult = await db.raw(`CALL sinkron_data(?, ?, ?)`, [
         validatedFlagStartif,
         validatedFlagWilayah,
@@ -162,6 +127,41 @@ module.exports = class SinkronDataController {
             procedure: "sinkron_data",
             codeerr: sinkronResponse.codeerr,
             details: sinkronResponse.message,
+          },
+        });
+      }
+
+      const createDataResult = await db.raw(
+        `CALL create_databaca(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          params.periode,
+          params.namabulan,
+          params.namabulan1,
+          params.namabulan2,
+          params.namabulan3,
+          params.tahun1,
+          params.tahun2,
+          params.tahun3,
+          params.periode1,
+          params.periode2,
+          params.periode3,
+        ],
+      );
+
+      const createDataResponse = createDataResult?.[0]?.[0]?.[0] ?? {
+        rescode: null,
+        message: "",
+      };
+      if (createDataResponse && createDataResponse.rescode === 500) {
+        console.error("Create data baca procedure error:", createDataResponse);
+        return res.status(500).json({
+          status: 500,
+          message:
+            createDataResponse.message || "Error in create_databaca procedure",
+          error: {
+            procedure: "create_databaca",
+            codeerr: createDataResponse.codeerr,
+            details: createDataResponse.message,
           },
         });
       }
