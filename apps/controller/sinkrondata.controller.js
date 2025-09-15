@@ -115,7 +115,8 @@ module.exports = class SinkronDataController {
         validatedFlagWilayah,
         validatedFlagUpdateStan,
       ]);
-      console.log(sinkronResult);
+      console.log("sinkron");
+      console.log(sinkronResult[0]);
 
       const sinkronResponse = sinkronResult?.[0]?.[0]?.[0] ?? {};
 
@@ -148,7 +149,9 @@ module.exports = class SinkronDataController {
           params.periode3,
         ],
       );
-      console.log(createDataResult);
+
+      console.log("create");
+      console.log(createDataResult[0]);
 
       const createDataResponse = createDataResult?.[0]?.[0]?.[0] ?? {
         rescode: null,
